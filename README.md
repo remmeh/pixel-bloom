@@ -1,6 +1,19 @@
-# Pixel Bloom for iPad
+# Pixel Bloom
 
-A native SwiftUI color-by-number app for iPadOS 17 and later. No third-party dependencies, account, server, or network access required.
+A color-by-number game for the browser and iPad. The native SwiftUI app runs on iPadOS 17 and later.
+
+## Play in your browser
+
+Open [Pixel Bloom](https://remmeh.github.io/pixel-bloom/) and choose a scene. The site includes all 49 built-in scenes and saves progress separately for each scene in your browser. Image Playground and scenes created in the iPad app are available in the native app.
+
+To build and serve the site locally:
+
+```sh
+python3 tools/web/build_pages.py build/web
+python3 -m http.server 8000 --directory build/web
+```
+
+GitHub Pages publishes the build output from the root of the `gh-pages` branch. After changing the web source or scene catalog, rebuild and commit the generated files to that branch to publish an update.
 
 ## Try it on a Mac
 
@@ -41,6 +54,10 @@ xcodebuild -project PixelBloom.xcodeproj -scheme PixelBloom \
 ```
 
 Use an iPad simulator name installed on your Mac (`xcodebuild -showdestinations -scheme PixelBloom`). The XCTest suite passes on the installed iPad simulator.
+
+## Three.js renderer
+
+The web client and the iPad prototype share the files in `PixelBloom/Web`. If you change the Three.js version or imports, run `npm ci --prefix tools/web` and `npm run bundle --prefix tools/web` to rebuild the checked-in library bundle.
 
 ## Source
 

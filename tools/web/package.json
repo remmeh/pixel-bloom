@@ -1,0 +1,11 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "bundle": "rolldown bundler-entry.js --format iife --name PixelBloomThree --minify --file ../../PixelBloom/Web/three-bundle.js"
+  },
+  "devDependencies": {
+    "rolldown": "1.5.1",
+    "three": "0.187.0"
+  }
+}

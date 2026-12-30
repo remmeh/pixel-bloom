@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; connect-src 'self';">
+    <title>Pixel Bloom</title>
+    <link rel="stylesheet" href="preview.css">
+    <script defer src="three-bundle.js"></script>
+    <script defer src="browser.js"></script>
+    <script defer src="preview.js"></script>
+</head>
+<body>
+    <header>
+        <div class="heading">
+            <span class="brand" id="brand">Pixel Bloom · Three.js preview</span>
+            <h1 id="title">Opening scene…</h1>
+        </div>
+        <nav aria-label="Scenes">
+            <select id="scene-picker" aria-label="Choose scene" hidden></select>
+            <button data-action="garden" hidden>Sunlit garden</button>
+            <button data-action="generate" hidden>Generate artwork</button>
+            <button data-action="library" hidden>Native library</button>
+        </nav>
+    </header>
+    <main>
+        <section class="workspace" aria-label="Coloring workspace">
+            <div class="controls">
+                <output id="progress"></output>
+                <div class="zoom" aria-label="Zoom controls">
+                    <button id="zoom-out" aria-label="Zoom out">−</button>
+                    <button id="overview" aria-label="Reset to overview">100%</button>
+                    <button id="zoom-in" aria-label="Zoom in">+</button>
+                </div>
+            </div>
+            <div id="board">
+                <canvas aria-label="Paint by number canvas"></canvas>
+            </div>
+            <div class="instructions" id="instructions">One finger to paint · Pinch to zoom · Three fingers to move</div>
+        </section>
+        <aside aria-label="Color palette">
+            <div class="palette-header">
+                <strong>Palette</strong>
+                <button id="sound" aria-pressed="true">Sound on</button>
+            </div>
+            <div id="palette"></div>
+            <output id="selection" aria-live="polite"></output>
+        </aside>
+    </main>
+    <p id="status" role="status" hidden></p>
+</body>
+</html>

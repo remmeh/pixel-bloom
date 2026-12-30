@@ -4,3 +4,5 @@ build/
 xcuserdata/
 .DS_Store
 __pycache__/
+
+/tools/web/node_modules/
